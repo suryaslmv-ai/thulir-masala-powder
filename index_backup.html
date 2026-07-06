@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thulir Masala Powder | துளிர் மசாலா தூள்</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&family=Noto+Sans+Tamil:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* === CSS VARIABLES === */
+:root {
+  --saffron: #E8820C;
+  --deep-red: #B91C1C;
+  --terracotta: #C2703E;
+  --olive: #4A6741;
+  --cream: #FFF8F0;
+  --warm-white: #FFFDF9;
+  --dark-brown: #2D1810;
+  --medium-brown: #5C3D2E;
+  --light-brown: #8B6914;
+  --gold: #D4A017;
+  --bg-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  --shadow-soft: 0 4px 24px rgba(45,24,16,0.08);
+  --shadow-card: 0 8px 32px rgba(45,24,16,0.12);
+  --shadow-hover: 0 16px 48px rgba(45,24,16,0.18);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* === RESET & BASE === */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--dark-brown);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: var(--bg-grain);
+  pointer-events: none;
+  z-index: 9999;
+}
+.tamil { font-family: 'Noto Sans Tamil', sans-serif; }
+h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+/* === SCROLLBAR === */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--terracotta); border-radius: 4px; }
+
+/* === NAVBAR === */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(255,248,240,0.85);
+  backdrop-filter: blur(20px) saturate(1.8);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  border-bottom: 1px solid rgba(194,112,62,0.15);
+  padding: 0 2rem;
+  transition: var(--transition);
+}
+.navbar.scrolled { box-shadow: 0 2px 20px rgba(45,24,16,0.1); }
+.nav-inner {
+  max-width: 1400px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none; color: var(--dark-brown);
+}
+.nav-brand-icon {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--saffron), var(--deep-red));
+  border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  font-size: 22px; color: white;
+  box-shadow: 0 4px 12px rgba(232,130,12,0.3);
+}
+.nav-brand-text { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.2rem; }
+.nav-brand-sub { font-size: 0.7rem; color: var(--terracotta); font-family: 'Noto Sans Tamil', sans-serif; }
+.nav-links { display: flex; gap: 2rem; align-items: center; }
+.nav-links a {
+  text-decoration: none; color: var(--medium-brown);
+  font-weight: 500; font-size: 0.9rem;
+  position: relative; transition: var(--transition);
+}
+.nav-links a:hover { color: var(--saffron); }
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 2px; background: var(--saffron);
+  transition: var(--transition);
+}
+.nav-links a:hover::after { width: 100%; }
+.cart-btn {
+  position: relative; background: linear-gradient(135deg, var(--saffron), var(--deep-red));
+  color: white; border: none; padding: 10px 20px; border-radius: 50px;
+  font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 0.9rem;
+  cursor: pointer; transition: var(--transition);
+  box-shadow: 0 4px 16px rgba(232,130,12,0.3);
+}
+.cart-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(232,130,12,0.4); }
+.cart-count {
+  position: absolute; top: -6px; right: -6px;
+  background: var(--olive); color: white;
+  width: 22px; height: 22px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; font-weight: 700;
+}
+.mobile-menu-btn {
+  display: none; background: none; border: none;
+  font-size: 1.5rem; cursor: pointer; color: var(--dark-brown);
+}
+
+/* === HERO === */
+.hero {
+  min-height: 100vh; display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #FFF8F0 0%, #FDEBD0 30%, #F5CBA7 70%, #FAD7A0 100%);
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(232,130,12,0.08) 0%, transparent 60%),
+              radial-gradient(ellipse at 30% 80%, rgba(185,28,28,0.05) 0%, transparent 50%);
+}
+.hero-inner {
+  max-width: 1400px; margin: 0 auto; padding: 120px 2rem 4rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+  align-items: center; position: relative; z-index: 1;
+}
+.hero-text h1 {
+  font-size: clamp(2.5rem, 5vw, 4.2rem); font-weight: 900;
+  line-height: 1.1; margin-bottom: 1rem;
+  background: linear-gradient(135deg, var(--dark-brown) 0%, var(--deep-red) 50%, var(--saffron) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-tamil {
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: 1.1rem; color: var(--terracotta);
+  margin-bottom: 1.5rem; font-weight: 500;
+}
+.hero-desc {
+  font-size: 1.1rem; color: var(--medium-brown);
+  max-width: 500px; margin-bottom: 2rem; line-height: 1.8;
+}
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: linear-gradient(135deg, var(--saffron), var(--deep-red));
+  color: white; text-decoration: none;
+  padding: 16px 36px; border-radius: 50px;
+  font-weight: 600; font-size: 1rem;
+  box-shadow: 0 8px 32px rgba(232,130,12,0.35);
+  transition: var(--transition);
+}
+.hero-cta:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(232,130,12,0.45); }
+.hero-visual {
+  display: flex; justify-content: center; align-items: center;
+  position: relative;
+}
+.hero-spice-circle {
+  width: 420px; height: 420px; border-radius: 50%;
+  background: linear-gradient(135deg, rgba(232,130,12,0.15), rgba(185,28,28,0.1));
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  animation: float 6s ease-in-out infinite;
+}
+.hero-spice-circle::before {
+  content: ''; position: absolute; inset: -20px;
+  border: 2px dashed rgba(232,130,12,0.2);
+  border-radius: 50%; animation: spin 30s linear infinite;
+}
+.hero-emoji-center { font-size: 8rem; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.15)); }
+.floating-spice {
+  position: absolute; font-size: 2.5rem;
+  animation: float 4s ease-in-out infinite;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+}
+.floating-spice:nth-child(2) { top: 10%; left: 10%; animation-delay: -1s; }
+.floating-spice:nth-child(3) { top: 5%; right: 15%; animation-delay: -2s; }
+.floating-spice:nth-child(4) { bottom: 15%; left: 5%; animation-delay: -0.5s; }
+.floating-spice:nth-child(5) { bottom: 10%; right: 10%; animation-delay: -3s; }
+.floating-spice:nth-child(6) { top: 40%; left: -5%; animation-delay: -1.5s; }
+.floating-spice:nth-child(7) { top: 35%; right: -5%; animation-delay: -2.5s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* === SECTION HEADERS === */
+.section-header {
+  text-align: center; margin-bottom: 3rem;
+}
+.section-header h2 {
+  font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 800;
+  color: var(--dark-brown); margin-bottom: 0.5rem;
+}
+.section-header .tamil-sub {
+  font-family: 'Noto Sans Tamil', sans-serif;
+  color: var(--terracotta); font-size: 1rem; font-weight: 500;
+}
+.section-header p {
+  color: var(--medium-brown); max-width: 600px; margin: 1rem auto 0;
+  font-size: 1.05rem;
+}
+.section-divider {
+  width: 60px; height: 3px; margin: 1rem auto;
+  background: linear-gradient(90deg, var(--saffron), var(--deep-red));
+  border-radius: 2px;
+}
+
+/* === PRODUCTS === */
+.products-section {
+  padding: 6rem 2rem;
+  max-width: 1400px; margin: 0 auto;
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.product-card {
+  background: white;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  transition: var(--transition);
+  position: relative;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+.product-img {
+  width: 100%; height: 200px;
+  object-fit: cover;
+  transition: var(--transition);
+}
+.product-card:hover .product-img { transform: scale(1.05); }
+.product-img-wrap { overflow: hidden; position: relative; }
+.product-badge {
+  position: absolute; top: 12px; right: 12px;
+  background: linear-gradient(135deg, var(--saffron), var(--deep-red));
+  color: white; padding: 4px 12px; border-radius: 20px;
+  font-size: 0.75rem; font-weight: 600;
+}
+.product-info { padding: 1.2rem; }
+.product-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-weight: 700;
+  color: var(--dark-brown); margin-bottom: 2px;
+}
+.product-name-tamil {
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: 0.85rem; color: var(--terracotta);
+  margin-bottom: 8px;
+}
+.product-price-row {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px;
+}
+.product-price {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--deep-red);
+}
+.product-unit { font-size: 0.8rem; color: var(--medium-brown); }
+.qty-select {
+  width: 100%; padding: 8px 12px;
+  border: 2px solid rgba(194,112,62,0.2);
+  border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem; color: var(--dark-brown);
+  background: var(--cream);
+  cursor: pointer; transition: var(--transition);
+  margin-bottom: 10px;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%235C3D2E' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+.qty-select:focus { outline: none; border-color: var(--saffron); }
+.add-cart-btn {
+  width: 100%; padding: 10px;
+  background: linear-gradient(135deg, var(--olive), #3a5a32);
+  color: white; border: none; border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif; font-weight: 600;
+  font-size: 0.9rem; cursor: pointer;
+  transition: var(--transition);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.add-cart-btn:hover { background: linear-gradient(135deg, #3a5a32, var(--olive)); transform: translateY(-1px); }
+.add-cart-btn.added { background: linear-gradient(135deg, var(--saffron), var(--deep-red)); }
+
+/* === CART SIDEBAR === */
+.cart-overlay {
+  position: fixed; inset: 0; background: rgba(45,24,16,0.5);
+  backdrop-filter: blur(4px); z-index: 2000;
+  opacity: 0; pointer-events: none;
+  transition: var(--transition);
+}
+.cart-overlay.open { opacity: 1; pointer-events: all; }
+.cart-sidebar {
+  position: fixed; top: 0; right: -480px; bottom: 0;
+  width: 460px; max-width: 100vw;
+  background: var(--warm-white);
+  z-index: 2001;
+  box-shadow: -8px 0 40px rgba(45,24,16,0.15);
+  transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex; flex-direction: column;
+}
+.cart-sidebar.open { right: 0; }
+.cart-header {
+  padding: 1.5rem; border-bottom: 1px solid rgba(194,112,62,0.15);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.cart-header h3 { font-size: 1.4rem; }
+.cart-close {
+  background: none; border: none; font-size: 1.5rem;
+  cursor: pointer; color: var(--medium-brown);
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: var(--transition);
+}
+.cart-close:hover { background: rgba(194,112,62,0.1); }
+.cart-items {
+  flex: 1; overflow-y: auto; padding: 1rem 1.5rem;
+}
+.cart-empty {
+  text-align: center; padding: 3rem 1rem;
+  color: var(--medium-brown);
+}
+.cart-empty-icon { font-size: 4rem; margin-bottom: 1rem; opacity: 0.5; }
+.cart-item {
+  display: flex; gap: 1rem; padding: 1rem 0;
+  border-bottom: 1px solid rgba(194,112,62,0.1);
+  animation: slideIn 0.3s ease;
+}
+@keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+.cart-item-img {
+  width: 64px; height: 64px; border-radius: 10px;
+  object-fit: cover; flex-shrink: 0;
+}
+.cart-item-details { flex: 1; }
+.cart-item-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 2px; }
+.cart-item-qty { font-size: 0.8rem; color: var(--terracotta); }
+.cart-item-price {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600; color: var(--deep-red);
+  font-size: 0.95rem;
+}
+.cart-item-remove {
+  background: none; border: none; color: #ccc;
+  cursor: pointer; font-size: 1.1rem; transition: var(--transition);
+  align-self: center;
+}
+.cart-item-remove:hover { color: var(--deep-red); }
+.cart-footer {
+  padding: 1.5rem; border-top: 2px solid rgba(194,112,62,0.15);
+  background: white;
+}
+.cart-total {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 1rem;
+}
+.cart-total-label { font-size: 1.1rem; font-weight: 600; }
+.cart-total-amount {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.5rem; font-weight: 700; color: var(--deep-red);
+}
+.checkout-btn {
+  width: 100%; padding: 14px;
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  color: white; border: none; border-radius: 50px;
+  font-family: 'DM Sans', sans-serif; font-weight: 700;
+  font-size: 1rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  transition: var(--transition);
+  box-shadow: 0 4px 16px rgba(37,211,102,0.3);
+}
+.checkout-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.4); }
+.checkout-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* === CHECKOUT MODAL === */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(45,24,16,0.6);
+  backdrop-filter: blur(6px); z-index: 3000;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: var(--transition);
+  padding: 1rem;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: white; border-radius: var(--radius);
+  width: 100%; max-width: 560px; max-height: 90vh;
+  overflow-y: auto; box-shadow: 0 24px 80px rgba(45,24,16,0.25);
+  transform: translateY(30px) scale(0.95);
+  transition: var(--transition);
+}
+.modal-overlay.open .modal { transform: translateY(0) scale(1); }
+.modal-header {
+  padding: 1.5rem 2rem; border-bottom: 1px solid rgba(194,112,62,0.15);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.modal-header h3 { font-size: 1.3rem; }
+.modal-body { padding: 1.5rem 2rem; }
+.modal-section { margin-bottom: 1.5rem; }
+.modal-section h4 {
+  font-size: 1rem; font-weight: 700; margin-bottom: 0.8rem;
+  color: var(--dark-brown);
+  display: flex; align-items: center; gap: 8px;
+}
+.order-summary-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 0; font-size: 0.9rem;
+}
+.order-summary-item .item-name { flex: 1; }
+.order-summary-item .item-qty { color: var(--terracotta); margin: 0 1rem; }
+.order-summary-item .item-price {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600; color: var(--deep-red);
+}
+.order-total-row {
+  display: flex; justify-content: space-between;
+  padding: 12px 0; border-top: 2px solid rgba(194,112,62,0.2);
+  margin-top: 8px; font-weight: 700; font-size: 1.1rem;
+}
+.order-total-row .total-amount {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--deep-red); font-size: 1.3rem;
+}
+.form-group { margin-bottom: 1rem; }
+.form-group label {
+  display: block; font-weight: 600; font-size: 0.85rem;
+  margin-bottom: 4px; color: var(--medium-brown);
+}
+.form-group input, .form-group textarea {
+  width: 100%; padding: 10px 14px;
+  border: 2px solid rgba(194,112,62,0.2);
+  border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+  transition: var(--transition); background: var(--cream);
+}
+.form-group input:focus, .form-group textarea:focus {
+  outline: none; border-color: var(--saffron);
+  box-shadow: 0 0 0 3px rgba(232,130,12,0.1);
+}
+.form-group textarea { resize: vertical; min-height: 80px; }
+.place-order-btn {
+  width: 100%; padding: 16px;
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  color: white; border: none; border-radius: 50px;
+  font-family: 'DM Sans', sans-serif; font-weight: 700;
+  font-size: 1.05rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  transition: var(--transition);
+  box-shadow: 0 6px 24px rgba(37,211,102,0.3);
+  margin-top: 0.5rem;
+}
+.place-order-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(37,211,102,0.4); }
+
+/* === ABOUT / STORY === */
+.about-section {
+  padding: 5rem 2rem;
+  background: linear-gradient(135deg, var(--dark-brown), #1a0f0a);
+  color: white; position: relative; overflow: hidden;
+}
+.about-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 20% 50%, rgba(232,130,12,0.1) 0%, transparent 50%);
+}
+.about-inner {
+  max-width: 1000px; margin: 0 auto; text-align: center;
+  position: relative; z-index: 1;
+}
+.about-inner h2 { color: var(--saffron); margin-bottom: 0.5rem; }
+.about-inner .tamil-sub { color: rgba(255,255,255,0.6); }
+.about-inner .section-divider { background: linear-gradient(90deg, var(--saffron), var(--gold)); }
+.about-features {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 2rem; margin-top: 3rem;
+}
+.about-feature {
+  text-align: center; padding: 2rem 1rem;
+  border-radius: var(--radius);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  transition: var(--transition);
+}
+.about-feature:hover { background: rgba(255,255,255,0.08); transform: translateY(-4px); }
+.about-feature-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+.about-feature h4 { color: var(--saffron); margin-bottom: 0.5rem; font-size: 1.1rem; }
+.about-feature p { color: rgba(255,255,255,0.7); font-size: 0.9rem; line-height: 1.7; }
+
+/* === MAP & CONTACT === */
+.contact-section {
+  padding: 5rem 2rem;
+  max-width: 1400px; margin: 0 auto;
+}
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+  align-items: start;
+}
+.contact-info-card {
+  background: white; border-radius: var(--radius);
+  padding: 2rem; box-shadow: var(--shadow-card);
+}
+.contact-info-card h3 { margin-bottom: 1.5rem; font-size: 1.4rem; }
+.contact-item {
+  display: flex; gap: 12px; margin-bottom: 1.2rem;
+  align-items: flex-start;
+}
+.contact-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: linear-gradient(135deg, rgba(232,130,12,0.1), rgba(185,28,28,0.1));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; flex-shrink: 0;
+}
+.contact-label { font-size: 0.8rem; color: var(--terracotta); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.contact-value { font-size: 0.95rem; color: var(--dark-brown); margin-top: 2px; }
+.contact-value a { color: var(--saffron); text-decoration: none; }
+.map-wrap {
+  border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow-card); height: 100%; min-height: 350px;
+}
+.map-wrap iframe { width: 100%; height: 100%; min-height: 350px; border: none; }
+
+/* === DEVELOPER PROFILE === */
+.dev-section {
+  padding: 4rem 2rem;
+  background: linear-gradient(135deg, #1a0f0a, var(--dark-brown));
+  color: white;
+}
+.dev-inner {
+  max-width: 800px; margin: 0 auto;
+}
+.dev-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  display: grid; grid-template-columns: auto 1fr; gap: 2rem;
+  align-items: center;
+}
+.dev-avatar {
+  width: 100px; height: 100px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--saffron), var(--deep-red));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem; font-weight: 800; color: white;
+  font-family: 'Playfair Display', serif;
+  box-shadow: 0 8px 32px rgba(232,130,12,0.3);
+}
+.dev-info h3 { font-size: 1.4rem; color: var(--saffron); margin-bottom: 4px; }
+.dev-role { color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-bottom: 1rem; }
+.dev-links { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.dev-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px; border-radius: 50px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.8); font-size: 0.85rem;
+  text-decoration: none; transition: var(--transition);
+}
+.dev-link:hover { background: rgba(232,130,12,0.2); border-color: var(--saffron); color: var(--saffron); }
+
+/* === FOOTER === */
+.footer {
+  background: #0f0906; color: rgba(255,255,255,0.5);
+  padding: 2rem; text-align: center; font-size: 0.85rem;
+}
+.footer a { color: var(--saffron); text-decoration: none; }
+
+/* === WHATSAPP FLOAT === */
+.whatsapp-float {
+  position: fixed; bottom: 24px; right: 24px;
+  width: 60px; height: 60px; border-radius: 50%;
+  background: #25D366; color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; text-decoration: none;
+  box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+  z-index: 999; transition: var(--transition);
+  animation: pulse 2s ease-in-out infinite;
+}
+.whatsapp-float:hover { transform: scale(1.1); }
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,0.4); }
+  50% { box-shadow: 0 6px 40px rgba(37,211,102,0.6); }
+}
+
+/* === TOAST === */
+.toast {
+  position: fixed; bottom: 100px; right: 24px;
+  background: var(--dark-brown); color: white;
+  padding: 12px 24px; border-radius: 50px;
+  font-size: 0.9rem; font-weight: 500;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  z-index: 5000;
+  transform: translateY(20px); opacity: 0;
+  transition: var(--transition);
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* === RESPONSIVE === */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; text-align: center; }
+  .hero-desc { margin: 0 auto 2rem; }
+  .hero-visual { order: -1; }
+  .hero-spice-circle { width: 280px; height: 280px; }
+  .hero-emoji-center { font-size: 5rem; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .about-features { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .mobile-menu-btn { display: block; }
+  .product-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .dev-card { grid-template-columns: 1fr; text-align: center; }
+  .dev-avatar { margin: 0 auto; }
+  .dev-links { justify-content: center; }
+}
+@media (max-width: 480px) {
+  .product-grid { grid-template-columns: 1fr; }
+  .cart-sidebar { width: 100vw; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">
+      <div class="nav-brand-icon">🌿</div>
+      <div>
+        <div class="nav-brand-text">THULIR MASALA</div>
+        <div class="nav-brand-sub tamil">துளிர் மசாலா தூள்</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#developer">Developer</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒 Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1>Freshness in<br>Every Grain</h1>
+      <p class="hero-tamil tamil">ஒவ்வொரு பருக்கையிலும் புத்துணர்ச்சி!</p>
+      <p class="hero-desc">
+        Pure flavours, organic traditions, right at your doorstep.
+        Handcrafted masala powders made from the finest spices,
+        bringing the authentic taste of Tamil Nadu to your kitchen.
+        <br><span class="tamil" style="color:var(--terracotta);font-size:0.95rem;">பாரம்பரியமிக்க தூய்மையான சுவை, உங்கள் இல்லம் தேடி!</span>
+      </p>
+      <a href="#products" class="hero-cta">
+        🛍️ Shop Now — இப்போது வாங்கு
+      </a>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-spice-circle">
+        <span class="hero-emoji-center">🌶️</span>
+        <span class="floating-spice">🫚</span>
+        <span class="floating-spice">🧄</span>
+        <span class="floating-spice">⭐</span>
+        <span class="floating-spice">🌿</span>
+        <span class="floating-spice">🍂</span>
+        <span class="floating-spice">🫛</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="section-header">
+    <h2>Our Masala Collection</h2>
+    <div class="tamil-sub tamil">எங்கள் மசாலா சேகரிப்பு</div>
+    <div class="section-divider"></div>
+    <p>Each product is freshly ground and packed for 100g. Select your quantity and add to cart!</p>
+  </div>
+  <div class="product-grid" id="productGrid">
+    <!-- Products injected by JS -->
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <h2>Why Thulir Masala?</h2>
+    <div class="tamil-sub tamil">ஏன் துளிர் மசாலா?</div>
+    <div class="section-divider"></div>
+    <div class="about-features">
+      <div class="about-feature">
+        <div class="about-feature-icon">🌾</div>
+        <h4>100% Natural</h4>
+        <p>No preservatives, no artificial colors. Pure spice goodness straight from the source.<br><span class="tamil" style="font-size:0.8rem;">100% இயற்கையானது, செயற்கை நிறங்கள் இல்லை</span></p>
+      </div>
+      <div class="about-feature">
+        <div class="about-feature-icon">🏡</div>
+        <h4>Farm Fresh</h4>
+        <p>Sourced directly from trusted farms across Tamil Nadu for authentic flavor.<br><span class="tamil" style="font-size:0.8rem;">தமிழக பண்ணைகளிலிருந்து நேரடியாக</span></p>
+      </div>
+      <div class="about-feature">
+        <div class="about-feature-icon">📦</div>
+        <h4>WhatsApp Ordering</h4>
+        <p>Order easily via WhatsApp. Quick delivery to your doorstep with care.<br><span class="tamil" style="font-size:0.8rem;">வாட்ஸ்அப் மூலம் எளிதாக ஆர்டர் செய்யுங்கள்</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-header">
+    <h2>Find Us</h2>
+    <div class="tamil-sub tamil">எங்களை தேடுங்கள்</div>
+    <div class="section-divider"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info-card">
+      <h3>Get in Touch</h3>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Address</div>
+          <div class="contact-value">5/182 Kuttakadu, Mettupatti Thathanur,<br>Ayothiyapattinam, Salem</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone / WhatsApp</div>
+          <div class="contact-value"><a href="tel:+917604846935">+91 76048 46935</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">💬</div>
+        <div>
+          <div class="contact-label">Order via WhatsApp</div>
+          <div class="contact-value"><a href="https://wa.me/917604846935" target="_blank">Click to Chat — வாட்ஸ்அப்பில் ஆர்டர் செய்யுங்கள்</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-label">Working Hours</div>
+          <div class="contact-value">Mon - Sat: 8:00 AM - 8:00 PM<br>Sunday: 9:00 AM - 1:00 PM</div>
+        </div>
+      </div>
+    </div>
+    <div class="map-wrap">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3915.0!2d78.1!3d11.65!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTHCsDM5JzAwLjAiTiA3OMKwMDYnMDAuMCJF!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- DEVELOPER -->
+<section class="dev-section" id="developer">
+  <div class="dev-inner">
+    <div class="section-header" style="margin-bottom:2rem;">
+      <h2 style="color:var(--saffron);">Created By</h2>
+      <div class="tamil-sub tamil" style="color:rgba(255,255,255,0.5);">உருவாக்கியவர்</div>
+      <div class="section-divider" style="background:linear-gradient(90deg,var(--saffron),var(--gold));"></div>
+    </div>
+    <div class="dev-card">
+      <div class="dev-avatar">S</div>
+      <div class="dev-info">
+        <h3>SURYA K.P</h3>
+        <div class="dev-role">B.E. ECE Student & Part-time Developer</div>
+        <div class="dev-links">
+          <a href="/cdn-cgi/l/email-protection#700305020911031c1d0630171d11191c5e131f1d" class="dev-link">📧 <span class="__cf_email__" data-cfemail="becdcbccc7dfcdd2d3c8fed9d3dfd7d290ddd1d3">[email&#160;protected]</span></a>
+          <a href="https://instagram.com/_surya0051" target="_blank" class="dev-link">📸 @_surya0051</a>
+          <a href="tel:+919894294217" class="dev-link">📱 +91 98942 94217</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>&copy; 2025 Thulir Masala Powder | துளிர் மசாலா தூள் — All Rights Reserved</p>
+  <p style="margin-top:4px;">Crafted with ❤️ by <a href="#developer">Surya K.P</a></p>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 Your Cart <span class="tamil" style="font-size:0.8rem;color:var(--terracotta);">உங்கள் கார்ட்</span></h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty" id="cartEmpty">
+      <div class="cart-empty-icon">🛒</div>
+      <p>Your cart is empty</p>
+      <p class="tamil" style="font-size:0.85rem;margin-top:4px;">உங்கள் கார்ட் காலியாக உள்ளது</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span class="cart-total-label">Total / மொத்தம்</span>
+      <span class="cart-total-amount" id="cartTotal">₹0</span>
+    </div>
+    <button class="checkout-btn" id="checkoutBtn" onclick="openCheckout()" disabled>
+      💬 Proceed to Order via WhatsApp
+    </button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>📋 Place Order <span class="tamil" style="font-size:0.8rem;color:var(--terracotta);">ஆர்டர் செய்யுங்கள்</span></h3>
+      <button class="cart-close" onclick="closeCheckout()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <h4>📦 Order Summary</h4>
+        <div id="orderSummary"></div>
+        <div class="order-total-row">
+          <span>Grand Total / மொத்த தொகை</span>
+          <span class="total-amount" id="modalTotal">₹0</span>
+        </div>
+      </div>
+      <div class="modal-section">
+        <h4>👤 Customer Details / வாடிக்கையாளர் விவரங்கள்</h4>
+        <div class="form-group">
+          <label>Full Name / பெயர் *</label>
+          <input type="text" id="custName" placeholder="Enter your name" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number / தொலைபேசி எண் *</label>
+          <input type="tel" id="custPhone" placeholder="+91 XXXXX XXXXX" required>
+        </div>
+        <div class="form-group">
+          <label>Delivery Address / முகவரி *</label>
+          <textarea id="custAddress" placeholder="Enter your full delivery address" required></textarea>
+        </div>
+        <div class="form-group">
+          <label>Email (Optional) / மின்னஞ்சல்</label>
+          <input type="email" id="custEmail" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Special Instructions (Optional) / சிறப்பு குறிப்புகள்</label>
+          <input type="text" id="custNotes" placeholder="Any special requests...">
+        </div>
+      </div>
+      <button class="place-order-btn" onclick="placeOrder()">
+        💬 Place Order via WhatsApp — வாட்ஸ்அப்பில் ஆர்டர் செய்யுங்கள்
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/917604846935" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">💬</a>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// ===== PRODUCT DATA =====
+const products = [
+  { id:1, name:"Fish Curry Masala", tamil:"மீன் குழம்பு மசாலா", price:60, emoji:"🐟", color:"#E85D04" },
+  { id:2, name:"Chilli Powder", tamil:"மிளகாய் தூள்", price:50, emoji:"🌶️", color:"#DC2626" },
+  { id:3, name:"Coriander Masala", tamil:"மல்லித் தூள் மசாலா", price:45, emoji:"🌿", color:"#65A30D" },
+  { id:4, name:"Curry Masala", tamil:"கறி மசாலா", price:65, emoji:"🍛", color:"#B45309" },
+  { id:5, name:"Mutton Masala", tamil:"மட்டன் மசாலா", price:67, emoji:"🥩", color:"#991B1B" },
+  { id:6, name:"Chicken Masala", tamil:"சிக்கன் மசாலா", price:65, emoji:"🍗", color:"#C2410C" },
+  { id:7, name:"Sambar Masala", tamil:"சாம்பார் மசாலா", price:55, emoji:"🥘", color:"#D97706" },
+  { id:8, name:"Rasam Masala", tamil:"ரசம் மசாலா", price:50, emoji:"🍲", color:"#EA580C" },
+  { id:9, name:"Kulambu Chilli Powder", tamil:"குழம்பு மிளகாய் தூள்", price:60, emoji:"🫙", color:"#B91C1C" },
+  { id:10, name:"65 Masala", tamil:"65 மசாலா", price:30, emoji:"✨", color:"#F59E0B" },
+  { id:11, name:"Pepper Powder", tamil:"மிளகுத் தூள்", price:80, emoji:"⚫", color:"#374151" },
+  { id:12, name:"Cumin Powder", tamil:"சீரகத் தூள்", price:55, emoji:"🫘", color:"#92400E" },
+  { id:13, name:"Garam Masala", tamil:"கரம் மசாலா", price:65, emoji:"🔥", color:"#9A3412" },
+  { id:14, name:"Idli Podi", tamil:"இட்லி பொடி", price:45, emoji:"🥣", color:"#A16207" },
+  { id:15, name:"Dhall Podi", tamil:"பருப்பு பொடி", price:50, emoji:"🫓", color:"#CA8A04" },
+  { id:16, name:"Garlic Podi", tamil:"பூண்டு பொடி", price:40, emoji:"🧄", color:"#D4A017" },
+  { id:17, name:"Drumstick Rice Powder", tamil:"முருங்கைக்காய் சாதப் பொடி", price:55, emoji:"🌱", color:"#16A34A" },
+  { id:18, name:"Drumstick Soup Mix", tamil:"முருங்கைக்காய் சூப் மிக்ஸ்", price:50, emoji:"🥤", color:"#15803D" },
+  { id:19, name:"Instant Rasam Powder", tamil:"இன்ஸ்டன்ட் ரசம் பொடி", price:60, emoji:"☕", color:"#C2410C" },
+  { id:20, name:"Chicken Curry Masala", tamil:"சிக்கன் குழம்பு மசாலா", price:60, emoji:"🍖", color:"#B91C1C" }
+];
+
+const qtyOptions = [
+  { label: "100g",  multiplier: 1 },
+  { label: "250g",  multiplier: 2.5 },
+  { label: "500g",  multiplier: 5 },
+  { label: "1 Kg",  multiplier: 10 },
+  { label: "2 Kg",  multiplier: 20 },
+  { label: "5 Kg",  multiplier: 50 }
+];
+
+let cart = [];
+
+// ===== GENERATE SPICE IMAGE SVG =====
+function generateSpiceImage(product) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+    <defs>
+      <radialGradient id="bg${product.id}" cx="50%" cy="50%" r="60%">
+        <stop offset="0%" style="stop-color:${product.color};stop-opacity:0.15"/>
+        <stop offset="100%" style="stop-color:${product.color};stop-opacity:0.05"/>
+      </radialGradient>
+      <filter id="shadow${product.id}"><feDropShadow dx="0" dy="4" stdDeviation="8" flood-opacity="0.15"/></filter>
+    </defs>
+    <rect width="400" height="300" fill="url(#bg${product.id})"/>
+    <circle cx="200" cy="130" r="70" fill="${product.color}" opacity="0.12"/>
+    <circle cx="200" cy="130" r="50" fill="${product.color}" opacity="0.08"/>
+    <text x="200" y="150" text-anchor="middle" font-size="72" filter="url(#shadow${product.id})">${product.emoji}</text>
+    <text x="200" y="230" text-anchor="middle" font-family="serif" font-size="16" fill="${product.color}" font-weight="700">${product.name}</text>
+    <text x="200" y="255" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#8B6914">per 100g</text>
+  </svg>`;
+  return 'data:image/svg+xml,' + encodeURIComponent(svg);
+}
+
+// ===== RENDER PRODUCTS =====
+function renderProducts() {
+  const grid = document.getElementById('productGrid');
+  grid.innerHTML = products.map(p => `
+    <div class="product-card" data-id="${p.id}">
+      <div class="product-img-wrap">
+        <img src="${generateSpiceImage(p)}" alt="${p.name}" class="product-img">
+        <div class="product-badge">100g — ₹${p.price}</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-name-tamil tamil">${p.tamil}</div>
+        <div class="product-price-row">
+          <span class="product-price" id="price-${p.id}">₹${p.price}</span>
+          <span class="product-unit">per 100g</span>
+        </div>
+        <select class="qty-select" id="qty-${p.id}" onchange="updatePrice(${p.id})">
+          ${qtyOptions.map((q,i) => `<option value="${i}">${q.label} — ₹${p.price * q.multiplier}</option>`).join('')}
+        </select>
+        <button class="add-cart-btn" id="btn-${p.id}" onclick="addToCart(${p.id})">
+          <span>+</span> Add to Cart — கார்டில் சேர்
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== UPDATE PRICE ON QTY CHANGE =====
+function updatePrice(id) {
+  const p = products.find(x => x.id === id);
+  const qtyIdx = document.getElementById(`qty-${id}`).value;
+  const total = p.price * qtyOptions[qtyIdx].multiplier;
+  document.getElementById(`price-${id}`).textContent = `₹${total}`;
+}
+
+// ===== CART FUNCTIONS =====
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  const qtyIdx = parseInt(document.getElementById(`qty-${id}`).value);
+  const qty = qtyOptions[qtyIdx];
+  const itemPrice = p.price * qty.multiplier;
+
+  const existing = cart.find(c => c.id === id && c.qtyLabel === qty.label);
+  if (existing) {
+    existing.quantity += 1;
+    existing.totalPrice = itemPrice * existing.quantity;
+  } else {
+    cart.push({
+      id: p.id,
+      name: p.name,
+      tamil: p.tamil,
+      emoji: p.emoji,
+      pricePer100g: p.price,
+      qtyLabel: qty.label,
+      multiplier: qty.multiplier,
+      quantity: 1,
+      totalPrice: itemPrice
+    });
+  }
+
+  const btn = document.getElementById(`btn-${id}`);
+  btn.classList.add('added');
+  btn.innerHTML = '✓ Added!';
+  setTimeout(() => {
+    btn.classList.remove('added');
+    btn.innerHTML = '<span>+</span> Add to Cart — கார்டில் சேர்';
+  }, 1200);
+
+  updateCartUI();
+  showToast(`${p.name} (${qty.label}) added to cart!`);
+}
+
+function removeFromCart(index) {
+  cart.splice(index, 1);
+  updateCartUI();
+}
+
+function getCartTotal() {
+  return cart.reduce((sum, item) => sum + item.totalPrice, 0);
+}
+
+function getCartCount() {
+  return cart.reduce((sum, item) => sum + item.quantity, 0);
+}
+
+function updateCartUI() {
+  document.getElementById('cartCount').textContent = getCartCount();
+  document.getElementById('cartTotal').textContent = `₹${getCartTotal()}`;
+  document.getElementById('checkoutBtn').disabled = cart.length === 0;
+
+  const container = document.getElementById('cartItems');
+  const empty = document.getElementById('cartEmpty');
+
+  if (cart.length === 0) {
+    container.innerHTML = '';
+    container.appendChild(empty);
+    empty.style.display = 'block';
+    return;
+  }
+
+  container.innerHTML = cart.map((item, i) => `
+    <div class="cart-item">
+      <div style="width:64px;height:64px;border-radius:10px;background:linear-gradient(135deg,rgba(232,130,12,0.1),rgba(185,28,28,0.1));display:flex;align-items:center;justify-content:center;font-size:2rem;flex-shrink:0;">${item.emoji}</div>
+      <div class="cart-item-details">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-qty tamil">${item.qtyLabel} × ${item.quantity}</div>
+        <div class="cart-item-price">₹${item.totalPrice}</div>
+      </div>
+      <button class="cart-item-remove" onclick="removeFromCart(${i})" title="Remove">✕</button>
+    </div>
+  `).join('');
+}
+
+function toggleCart() {
+  document.getElementById('cartOverlay').classList.toggle('open');
+  document.getElementById('cartSidebar').classList.toggle('open');
+}
+
+// ===== CHECKOUT =====
+function openCheckout() {
+  if (cart.length === 0) return;
+  toggleCart();
+
+  const summary = document.getElementById('orderSummary');
+  let sNo = 1;
+  summary.innerHTML = cart.map(item => `
+    <div class="order-summary-item">
+      <span class="item-name">${sNo++}. ${item.name}</span>
+      <span class="item-qty">${item.qtyLabel} × ${item.quantity}</span>
+      <span class="item-price">₹${item.totalPrice}</span>
+    </div>
+  `).join('');
+  document.getElementById('modalTotal').textContent = `₹${getCartTotal()}`;
+
+  setTimeout(() => {
+    document.getElementById('checkoutModal').classList.add('open');
+  }, 300);
+}
+
+function closeCheckout() {
+  document.getElementById('checkoutModal').classList.remove('open');
+}
+
+// ===== WHATSAPP ORDER =====
+function placeOrder() {
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const address = document.getElementById('custAddress').value.trim();
+  const email = document.getElementById('custEmail').value.trim();
+  const notes = document.getElementById('custNotes').value.trim();
+
+  if (!name || !phone || !address) {
+    showToast('Please fill in Name, Phone, and Address!');
+    return;
+  }
+
+  let msg = `📦 *NEW ORDER - THULIR MASALA POWDER*\n`;
+  msg += `━━━━━━━━━━━━━━━━━━━━━━\n\n`;
+  msg += `*CUSTOMER DETAILS:*\n`;
+  msg += `Name: ${name}\n`;
+  msg += `Phone: ${phone}\n`;
+  msg += `Address: ${address}\n`;
+  if (email) msg += `Email: ${email}\n`;
+  if (notes) msg += `Notes: ${notes}\n`;
+  msg += `\n*ORDER DETAILS:*\n`;
+
+  let sNo = 1;
+  cart.forEach(item => {
+    msg += `${sNo++}. ${item.name} - ${item.qtyLabel} × ${item.quantity} - ₹${item.totalPrice}\n`;
+  });
+
+  msg += `\n━━━━━━━━━━━━━━━━━━━━━━\n`;
+  msg += `*TOTAL BILL AMOUNT: ₹${getCartTotal()}*\n`;
+  msg += `━━━━━━━━━━━━━━━━━━━━━━\n`;
+  msg += `\nThank you! 🙏`;
+
+  const encoded = encodeURIComponent(msg);
+  const url = `https://wa.me/917604846935?text=${encoded}`;
+  window.open(url, '_blank');
+
+  showToast('Order sent to WhatsApp! நன்றி! 🙏');
+  cart = [];
+  updateCartUI();
+  closeCheckout();
+
+  // Clear form
+  document.getElementById('custName').value = '';
+  document.getElementById('custPhone').value = '';
+  document.getElementById('custAddress').value = '';
+  document.getElementById('custEmail').value = '';
+  document.getElementById('custNotes').value = '';
+}
+
+// ===== TOAST =====
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+// ===== NAVBAR SCROLL =====
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ===== MOBILE MENU =====
+function toggleMobileMenu() {
+  const links = document.querySelector('.nav-links');
+  if (links.style.display === 'flex') {
+    links.style.display = 'none';
+  } else {
+    links.style.display = 'flex';
+    links.style.flexDirection = 'column';
+    links.style.position = 'absolute';
+    links.style.top = '72px';
+    links.style.left = '0';
+    links.style.right = '0';
+    links.style.background = 'rgba(255,248,240,0.98)';
+    links.style.padding = '1rem 2rem';
+    links.style.backdropFilter = 'blur(20px)';
+    links.style.borderBottom = '1px solid rgba(194,112,62,0.15)';
+    links.style.gap = '1rem';
+  }
+}
+
+// ===== INTERSECTION OBSERVER FOR ANIMATIONS =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+  renderProducts();
+  // Observe product cards for animation
+  setTimeout(() => {
+    document.querySelectorAll('.product-card').forEach((card, i) => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(30px)';
+      card.style.transition = `opacity 0.5s ease ${i * 0.05}s, transform 0.5s ease ${i * 0.05}s`;
+      observer.observe(card);
+    });
+  }, 100);
+});
+</script>
+</body>
+</html>
